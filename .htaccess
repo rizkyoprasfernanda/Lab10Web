@@ -1,0 +1,8 @@
+RewriteEngine On
+
+# File dan direktori fisik tetap dapat diakses langsung (assets, gambar, dan lain-lain).
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# URL /Lab10Web/barang/list diteruskan ke front controller.
+RewriteRule ^(.+)$ index.php?page=$1 [QSA,L]
